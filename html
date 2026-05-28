@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PUMA Shop Mobile UI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="phone-container">
+        
+        <div id="view-home" class="view active">
+            <header class="header">
+                <span class="logo-text">SHOP</span>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Puma_Logo.svg/1200px-Puma_Logo.svg.png" alt="Puma Logo" class="puma-logo">
+                <i class="fa-solid fa-bag-shopping icon-btn"></i>
+            </header>
+
+            <nav class="gender-nav">
+                <a href="#" class="active">Men</a>
+                <a href="#">Women</a>
+                <a href="#">Kids</a>
+            </nav>
+
+            <main class="scrollable-content">
+                <section class="product-section">
+                    <div class="section-header">
+                        <h2>NEW RELEASES</h2>
+                        <a href="#" class="view-all">VIEW ALL <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                    <div class="product-slider">
+                        <div class="product-card">
+                            <img src="https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_600,h_600/global/380173/01/sv01/fnd/IND/fmt/png/PUMA-Smash-v2-Unisex-Sneakers" alt="Puma Smash">
+                            <p>PUMA Sepatu Training Unisex Smash</p>
+                        </div>
+                        <div class="product-card">
+                            <img src="https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_600,h_600/global/374121/01/sv01/fnd/IND/fmt/png/PUMA-Shuffle-Unisex-Sneakers" alt="Puma Shuffle">
+                            <p>PUMA Shuffle Sneakers</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="product-section">
+                    <div class="section-header">
+                        <h2>FIND THE RIGHT BASKETBALL SHOES?</h2>
+                        <a href="#" class="view-all">VIEW ALL <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                    <div class="product-slider">
+                        <div class="product-card clickable" onclick="switchView('view-detail')">
+                            <img src="https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_600,h_600/global/376442/06/sv01/fnd/EEA/fmt/png/Court-Rider-I-Basketball-Shoes" alt="Court Rider">
+                            <p>PUMA Sepatu Basket Court Rider I</p>
+                        </div>
+                        <div class="product-card">
+                            <img src="https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_600,h_600/global/374915/01/sv01/fnd/IND/fmt/png/PUMA-Basket-Classic-XXI-Men's-Sneakers" alt="Basket Classic">
+                            <p>PUMA Sepatu Basket Classic XXI Pria White-</p>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <footer class="bottom-nav">
+                <div class="nav-item active"><i class="fa-solid fa-house"></i><span>home</span></div>
+                <div class="nav-item"><i class="fa-solid fa-fire"></i><span>explorer</span></div>
+                <div class="nav-item"><i class="fa-solid fa-magnifying-glass"></i><span>search</span></div>
+                <div class="nav-item"><i class="fa-solid fa-heart"></i><span>favorite</span></div>
+                <div class="nav-item"><i class="fa-solid fa-user"></i><span>profile</span></div>
+            </footer>
+        </div>
+
+
+        <div id="view-detail" class="view">
+            <header class="header">
+                <i class="fa-solid fa-arrow-left icon-btn" onclick="switchView('view-home')"></i>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Puma_Logo.svg/1200px-Puma_Logo.svg.png" alt="Puma Logo" class="puma-logo">
+                <i class="fa-solid fa-bag-shopping icon-btn"></i>
+            </header>
+
+            <main class="scrollable-content main-detail">
+                <div class="hero-image-container" onclick="switchView('view-ar')">
+                    <img src="https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_600,h_600/global/376442/06/sv01/fnd/EEA/fmt/png/Court-Rider-I-Basketball-Shoes" alt="Court Rider Blue" class="detail-main-img">
+                    <span class="hint-text">(Klik gambar untuk melihat AR / Try-On)</span>
+                </div>
+
+                <div class="product-info-panel">
+                    <div class="title-price-row">
+                        <div class="title-col">
+                            <h1>PUMA Sepatu Basket Court Rider I</h1>
+                            <span class="price">Rp1.124.550</span>
+                        </div>
+                        <i class="fa-regular fa-heart fav-icon" onclick="toggleFavorite(this)"></i>
+                    </div>
+
+                    <div class="options-table">
+                        <div class="option-cell">color : bluemazing</div>
+                        <div class="option-cell">size : 42</div>
+                    </div>
+
+                    <p class="product-description-title">Product Description</p>
+                    
+                    <button class="btn-add-bag">add to bag</button>
+                </div>
+            </main>
+        </div>
+
+
+        <div id="view-ar" class="view">
+            <header class="header transparent-header">
+                <i class="fa-solid fa-arrow-left icon-btn white-icon" onclick="switchView('view-detail')"></i>
+                <i class="fa-solid fa-bolt icon-btn white-icon"></i>
+            </header>
+
+            <div class="ar-camera-view">
+                <img src="https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_600,h_600/global/376437/01/fnd/EEA/fmt/png/Court-Rider-Chaos-Slash-Basketball-Shoes" alt="On Feet View" class="ar-feet-img">
+            </div>
+
+            <div class="ar-product-toast">
+                <div class="toast-thumb">
+                    <img src="https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_600,h_600/global/376442/06/sv01/fnd/EEA/fmt/png/Court-Rider-I-Basketball-Shoes" alt="Thumb">
+                </div>
+                <div class="toast-info">
+                    <h3>PUMA Sepatu Basket Court Rider I</h3>
+                    <p>Rp1.124.550</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

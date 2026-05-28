@@ -1,0 +1,405 @@
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: #2b2b2b;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Container utama berbentuk Smartphone mockup */
+.phone-container {
+    width: 375px;
+    height: 812px;
+    background-color: #f1efee;
+    border-radius: 40px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    overflow: hidden;
+    position: relative;
+    border: 8px solid #333;
+}
+
+/* Manajemen View / Halaman */
+.view {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.view.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Header Component */
+.header {
+    height: 60px;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f1efee;
+    z-index: 10;
+}
+
+.logo-text {
+    font-style: italic;
+    font-weight: 900;
+    font-size: 22px;
+    letter-spacing: -1px;
+}
+
+.puma-logo {
+    height: 32px;
+    object-fit: contain;
+}
+
+.icon-btn {
+    font-size: 20px;
+    cursor: pointer;
+    color: #000;
+}
+
+/* Navigasi Kategori (Men, Women, Kids) */
+.gender-nav {
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+    background-color: #f1efee;
+}
+
+.gender-nav a {
+    text-decoration: none;
+    color: #777;
+    font-weight: bold;
+    font-size: 16px;
+    padding-bottom: 4px;
+}
+
+.gender-nav a.active {
+    color: #000;
+    border-bottom: 2px solid #000;
+}
+
+/* Konten yang dapat di-scroll */
+.scrollable-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px 20px;
+    padding-bottom: 80px; /* Space untuk bottom nav */
+}
+
+/* Menghilangkan scrollbar di Chrome/Safari */
+.scrollable-content::-webkit-scrollbar {
+    display: none;
+}
+
+/* Product Sections */
+.product-section {
+    margin-bottom: 25px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.section-header h2 {
+    font-size: 14px;
+    font-weight: 800;
+    max-width: 70%;
+    line-height: 1.3;
+}
+
+.view-all {
+    font-size: 11px;
+    font-weight: bold;
+    color: #000;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+/* Slider Produk Horizontal */
+.product-slider {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.product-slider::-webkit-scrollbar {
+    display: none;
+}
+
+.product-card {
+    background: #fff;
+    min-width: 140px;
+    width: 140px;
+    padding: 10px;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card.clickable {
+    cursor: pointer;
+}
+
+.product-card img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    background-color: #fafafa;
+}
+
+.product-card p {
+    font-size: 11px;
+    font-weight: bold;
+    margin-top: 8px;
+    line-height: 1.3;
+    color: #111;
+}
+
+/* Bottom Navigation Bar */
+.bottom-nav {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 65px;
+    background-color: #f1efee;
+    border-top: 1px solid #e0e0e0;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 10;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #888;
+    cursor: pointer;
+}
+
+.nav-item i {
+    font-size: 18px;
+    margin-bottom: 4px;
+}
+
+.nav-item span {
+    font-size: 10px;
+    text-transform: lowercase;
+}
+
+.nav-item.active {
+    color: #000;
+}
+
+/* ================= CSS TAMPILAN 2 (DETAIL) ================= */
+.main-detail {
+    padding: 0;
+}
+
+.hero-image-container {
+    width: 100%;
+    height: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #f1efee;
+    position: relative;
+    cursor: pointer;
+}
+
+.detail-main-img {
+    width: 85%;
+    height: auto;
+    object-fit: contain;
+}
+
+.hint-text {
+    font-size: 10px;
+    color: #888;
+    position: absolute;
+    bottom: 10px;
+}
+
+.product-info-panel {
+    background-color: #f1efee;
+    padding: 20px;
+    border-top: 1px solid #000;
+}
+
+.title-price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.title-col h1 {
+    font-size: 16px;
+    font-weight: bold;
+    color: #000;
+    margin-bottom: 6px;
+    max-width: 240px;
+}
+
+.price {
+    font-size: 14px;
+    color: #333;
+}
+
+.fav-icon {
+    font-size: 22px;
+    cursor: pointer;
+    padding-top: 4px;
+    transition: transform 0.1s ease;
+}
+
+.fav-icon.active {
+    font-weight: 900;
+    color: #e74c3c;
+}
+
+/* Tabel Spesifikasi Size & Warna */
+.options-table {
+    display: flex;
+    border: 1px solid #000;
+    margin-bottom: 20px;
+}
+
+.option-cell {
+    flex: 1;
+    padding: 12px;
+    font-size: 13px;
+    text-align: center;
+}
+
+.option-cell:first-child {
+    border-right: 1px solid #000;
+}
+
+.product-description-title {
+    font-size: 13px;
+    text-decoration: underline;
+    margin-bottom: 30px;
+    cursor: pointer;
+}
+
+.btn-add-bag {
+    width: 100%;
+    background-color: #d2d2d2;
+    color: #000;
+    border: none;
+    padding: 15px;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: lowercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background-color 0.2s;
+}
+
+.btn-add-bag:hover {
+    background-color: #c0c0c0;
+}
+
+/* ================= CSS TAMPILAN 3 (AR VIEW) ================= */
+.transparent-header {
+    background: transparent;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 20;
+}
+
+.white-icon {
+    color: #000;
+    text-shadow: 0 0 5px rgba(255,255,255,0.8);
+}
+
+.ar-camera-view {
+    width: 100%;
+    height: 100%;
+    background-color: #e5e5e5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.ar-feet-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Floating Toast di AR View */
+.ar-product-toast {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    background-color: #000;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border-radius: 4px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.toast-thumb {
+    width: 50px;
+    height: 50px;
+    background: #fff;
+    padding: 2px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 12px;
+}
+
+.toast-thumb img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.toast-info h3 {
+    font-size: 11px;
+    font-weight: normal;
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 220px;
+}
+
+.toast-info p {
+    font-size: 11px;
+    color: #aaa;
+}
